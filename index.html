@@ -84,6 +84,29 @@ h3{margin:0;font:400 1.1rem/1.3 var(--display);letter-spacing:.03em;color:var(--
 .bat{position:absolute;fill:currentColor;opacity:.5;pointer-events:none}
 .bat.b1{left:9%;top:6px;width:30px;transform:rotate(-10deg)}
 .bat.b2{right:12%;top:22px;width:21px;transform:scaleX(-1) rotate(-6deg);opacity:.38}
+/* decorazioni stagionali: html[data-xmas] */
+.holly,.snowm,.hatw{display:none}
+html[data-xmas] .bat{display:none}
+html[data-xmas] .masthead{z-index:2}
+html[data-xmas] .holly{display:block;position:absolute;width:44px;top:18px;pointer-events:none}
+html[data-xmas] .holly.hl{left:9%;transform:rotate(-12deg)}
+html[data-xmas] .holly.hr{right:9%;transform:scaleX(-1) rotate(-12deg)}
+html[data-xmas] .snowm{display:block;position:absolute;right:2px;bottom:-21px;width:46px;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.45))}
+.xtree .tree{display:block;width:min(100%,250px);height:auto;margin:6px auto 4px;overflow:visible}
+.xcap{margin:6px 0 0;text-align:center;font-style:italic;color:var(--muted);font-size:1.08rem;line-height:1.35;text-wrap:balance}
+.lt{animation:xtw 2.4s ease-in-out infinite;animation-delay:var(--d)}
+.tipglow{animation:xglow 3.2s ease-in-out infinite}
+@keyframes xtw{0%,100%{opacity:1}50%{opacity:.4}}
+@keyframes xglow{0%,100%{opacity:1}50%{opacity:.55}}
+@media (prefers-reduced-motion:reduce){.lt,.tipglow{animation:none}}
+.glassbox{position:relative;flex:none;width:132px}.glassbox .glass{display:block}
+html[data-xmas] .hatw{display:block;position:absolute;left:38px;top:-43px;width:89px;transform:rotate(18deg);transform-origin:50% 80%;pointer-events:none;z-index:3;filter:drop-shadow(0 3px 3px rgba(0,0,0,.5))}
+.hatw svg{display:block;width:100%;height:auto}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#snow i{position:absolute;top:-14px;border-radius:50%;background:#f3e6bd;box-shadow:0 0 6px rgba(243,230,189,.5);animation:snowfall linear infinite}
+html[data-tone="light"] #snow i{background:#c9a95c;box-shadow:none}
+@keyframes snowfall{from{transform:translate3d(0,0,0)}to{transform:translate3d(var(--dx,20px),calc(100vh + 30px),0)}}
+@media (prefers-reduced-motion:reduce){#snow i{animation:none;transform:translateY(var(--y,40vh))}}
 .eyebrow{margin:0;font:400 .78rem/1.3 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .hello{margin:2px 0 6px}
 p{margin:0 0 10px}
@@ -252,9 +275,13 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <header class="masthead">
     <svg class="bat b1" viewBox="0 0 24 17" aria-hidden="true"><path d="M12 4.2c.9 0 1.5.9 1.6 2.1.9-.5 2-1.5 3-2.8 1 1.1 2.7 1.8 4.1 1.5.4-.1.9-.4 1.3-.7-.5 1.9-.2 3.6.8 5.2-1.5-.7-2.8-.3-3.7.5-.5-.7-1.3-1.1-2.1-1-.9.1-1.5.8-1.7 1.8L12 16l-1.6-3.3c-.2-1-.8-1.7-1.7-1.8-.8-.1-1.6.3-2.1 1-.9-.8-2.2-1.2-3.7-.5 1-1.6 1.3-3.3.8-5.2.4.3.9.6 1.3.7 1.4.3 3.1-.4 4.1-1.5 1 1.3 2.1 2.3 3 2.8.1-1.2.7-2.1 1.6-2.1z"/></svg><svg class="bat b2" viewBox="0 0 24 17" aria-hidden="true"><path d="M12 4.2c.9 0 1.5.9 1.6 2.1.9-.5 2-1.5 3-2.8 1 1.1 2.7 1.8 4.1 1.5.4-.1.9-.4 1.3-.7-.5 1.9-.2 3.6.8 5.2-1.5-.7-2.8-.3-3.7.5-.5-.7-1.3-1.1-2.1-1-.9.1-1.5.8-1.7 1.8L12 16l-1.6-3.3c-.2-1-.8-1.7-1.7-1.8-.8-.1-1.6.3-2.1 1-.9-.8-2.2-1.2-3.7-.5 1-1.6 1.3-3.3.8-5.2.4.3.9.6 1.3.7 1.4.3 3.1-.4 4.1-1.5 1 1.3 2.1 2.3 3 2.8.1-1.2.7-2.1 1.6-2.1z"/></svg>
     <svg class="orn" viewBox="0 0 220 24" aria-hidden="true"><path d="M10 12H70M150 12H210" stroke="currentColor" stroke-width="1" fill="none"/><path d="M110 2l8 10-8 10-8-10z" fill="currentColor"/><circle cx="92" cy="12" r="2" fill="currentColor"/><circle cx="128" cy="12" r="2" fill="currentColor"/><path d="M70 12c8-8 14-8 22 0M150 12c-8-8-14-8-22 0" fill="none" stroke="currentColor"/></svg>
+    <svg class="holly hl" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 24C22 10 8 14 4 22c8 2 14 6 26 2z" fill="#4d7a52" stroke="#2f5234" stroke-width=".8"/><path d="M30 24C38 10 52 14 56 22c-8 2-14 6-26 2z" fill="#5b8a60" stroke="#2f5234" stroke-width=".8"/><path d="M30 24C26 34 14 40 8 36c8-4 14-8 22-12z" fill="#43704a" stroke="#2f5234" stroke-width=".8"/><circle cx="26" cy="26" r="4.2" fill="#b5233f"/><circle cx="34" cy="26" r="4.2" fill="#c8344f"/><circle cx="30" cy="31" r="4.2" fill="#a31f3d"/><circle cx="25" cy="24.8" r="1.2" fill="#f3b8c2"/><circle cx="33" cy="24.8" r="1.2" fill="#f3b8c2"/></svg>
+    <svg class="holly hr" viewBox="0 0 60 44" aria-hidden="true"><path d="M30 24C22 10 8 14 4 22c8 2 14 6 26 2z" fill="#4d7a52" stroke="#2f5234" stroke-width=".8"/><path d="M30 24C38 10 52 14 56 22c-8 2-14 6-26 2z" fill="#5b8a60" stroke="#2f5234" stroke-width=".8"/><path d="M30 24C26 34 14 40 8 36c8-4 14-8 22-12z" fill="#43704a" stroke="#2f5234" stroke-width=".8"/><circle cx="26" cy="26" r="4.2" fill="#b5233f"/><circle cx="34" cy="26" r="4.2" fill="#c8344f"/><circle cx="30" cy="31" r="4.2" fill="#a31f3d"/><circle cx="25" cy="24.8" r="1.2" fill="#f3b8c2"/><circle cx="33" cy="24.8" r="1.2" fill="#f3b8c2"/></svg>
     <h1>Lucerna</h1>
     <p class="sub">Quaderno degli esami</p>
+    <svg class="snowm" viewBox="0 0 60 84" aria-hidden="true"><ellipse cx="30" cy="80" rx="20" ry="3" fill="#000" opacity=".25"/><circle cx="30" cy="62" r="19" fill="#f6efe0" stroke="#cdbd9a" stroke-width="1"/><circle cx="30" cy="35" r="14" fill="#f6efe0" stroke="#cdbd9a" stroke-width="1"/><path d="M17 27l26 0-3-15H20z" fill="#2a1d28" stroke="#0f0a0e" stroke-width="1"/><rect x="14" y="26" width="32" height="5" rx="2" fill="#2a1d28"/><rect x="20" y="22" width="20" height="3.5" fill="#b5233f"/><circle cx="25" cy="35" r="1.8" fill="#2a1d28"/><circle cx="35" cy="35" r="1.8" fill="#2a1d28"/><path d="M30 38l11 3-11 2z" fill="#d9822b" stroke="#a45d17" stroke-width=".6"/><path d="M18 46q12 7 24 0l1 6q-13 7-26 0z" fill="#c9a95c" stroke="#8e7632" stroke-width=".8"/><circle cx="30" cy="58" r="2" fill="#2a1d28"/><circle cx="30" cy="67" r="2" fill="#2a1d28"/><path d="M12 56L2 46M48 56l10-10" stroke="#5a3c22" stroke-width="2.4" stroke-linecap="round"/></svg>
   </header>
+  <div id="snow" aria-hidden="true"></div>
   <section id="view-oggi" class="view"></section>
   <section id="view-esami" class="view" hidden></section>
   <section id="view-settimana" class="view" hidden></section>
@@ -478,9 +505,13 @@ const MAXIMS = [
 ];
 
 /* ---------- versione e novità ---------- */
-const BUILD = 'lucerna-v15';   // deve coincidere con BUILD in sw.js
+const BUILD = 'lucerna-v16';   // deve coincidere con BUILD in sw.js
 const NEWS_BASE = '1.0';
 const NEWS = [
+  { v: '1.5', items: [
+    'Ritocchi alla grafica.',
+    'Patch di aggiornamento e piccole migliorie.'
+  ] },
   { v: '1.4', items: [
     'Clessidra: scegli la durata di ogni sessione (25, 45, 60, 90 minuti o a piacere).',
     'Cronometro libero: parte da zero e, quando finisci, registra quanto hai studiato.',
@@ -507,7 +538,7 @@ const verCmp = (a, b) => { const x = String(a).split('.').map(Number), y = Strin
 
 /* ---------- stato e salvataggio ---------- */
 const DEF = () => ({
-  v: 1, name: '', welcomed: false, tab: 'oggi', font: 'elegante', btn: 'round', theme: 'night', keepAwake: true, sound: true, lastNews: NEWS_BASE, cardSeen: false, installDismissed: false,
+  v: 1, name: '', welcomed: false, tab: 'oggi', font: 'elegante', btn: 'round', theme: 'night', keepAwake: true, sound: true, seasonal: true, lastNews: NEWS_BASE, cardSeen: false, installDismissed: false,
   weeklyGoalMin: 720, focusMin: 25, breakMin: 5,
   exams: [], sessions: [], plan: [], events: [],
   timer: { mode: 'focus', running: false, endsAt: null, remainingMs: null, examId: '', free: false, since: null, elapsedMs: 0 }
@@ -522,7 +553,7 @@ function normalize(p) {
   if (!['elegante', 'antico', 'romantico'].includes(s.font)) s.font = 'elegante';
   if (!['round', 'classic'].includes(s.btn)) s.btn = 'round';
   if (!['night', 'paper', 'light'].includes(s.theme)) s.theme = 'night';
-  s.keepAwake = s.keepAwake !== false; s.sound = s.sound !== false;
+  s.keepAwake = s.keepAwake !== false; s.sound = s.sound !== false; s.seasonal = s.seasonal !== false;
   if (typeof s.lastNews !== 'string' || !/^\d+(\.\d+)*$/.test(s.lastNews)) s.lastNews = NEWS_BASE;
   s.exams = s.exams.filter(e => e && typeof e.name === 'string' && e.id); s.exams.forEach(e => { if (typeof e.date !== 'string') e.date = ''; });
   s.cardSeen = !!s.cardSeen; s.installDismissed = !!s.installDismissed;
@@ -533,6 +564,24 @@ function load() {
   try { const raw = localStorage.getItem(KEY) || localStorage.getItem(OLD_KEY); if (raw) return normalize(JSON.parse(raw)); } catch (e) {}
   return DEF();
 }
+/* ---------- decorazioni stagionali: dal 9 dicembre al 6 gennaio ---------- */
+const FEST = { '12-24': 'Buona vigilia', '12-25': 'Buon Natale', '12-31': 'Buon Capodanno', '01-01': 'Buon anno', '01-06': 'Buona Epifania' };
+function xmasOn(d = new Date()) { if (!S.seasonal) return false; const md = (d.getMonth() + 1) * 100 + d.getDate(); return md >= 1209 || md <= 106; }
+function festHello(d = new Date()) { if (!xmasOn(d)) return ''; return FEST[String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0')] || ''; }
+function applyXmas() {
+  const on = xmasOn(), h = document.documentElement;
+  if (on) h.setAttribute('data-xmas', ''); else h.removeAttribute('data-xmas');
+  const box = document.getElementById('snow'); if (!box) return;
+  if (on && !box.firstChild) {
+    let n = 7; const r = () => (n = (n * 9301 + 49297) % 233280) / 233280;
+    for (let i = 0; i < 16; i++) {
+      const sz = 3 + Math.floor(r() * 4), f = document.createElement('i');
+      f.style.cssText = `left:${(r() * 100).toFixed(1)}%;width:${sz}px;height:${sz}px;opacity:${(.3 + r() * .45).toFixed(2)};--dx:${Math.round(r() * 60 - 30)}px;--y:${Math.round(r() * 90)}vh;animation-duration:${Math.round(16 + r() * 18)}s;animation-delay:-${Math.round(r() * 30)}s`;
+      box.appendChild(f);
+    }
+  } else if (!on) box.textContent = '';
+}
+let lastDay = '';
 function applyLook() {
   const h = document.documentElement; h.dataset.font = S.font; h.dataset.btn = S.btn; h.dataset.theme = S.theme; h.dataset.tone = S.theme === 'night' ? 'dark' : 'light';
   $$('meta[name=theme-color]').forEach(m => m.content = { night: '#120c11', paper: '#efe4cc', light: '#f6f2f3' }[S.theme]);
@@ -770,9 +819,12 @@ function durChips() {
   const L = [25, 45, 60, 90], cur = S.focusMin, custom = !L.includes(cur);
   return `<div class="chips" role="group" aria-label="Durata della sessione">${L.map(m => `<button type="button" data-act="tm-dur" data-min="${m}" aria-pressed="${m === cur}">${m}</button>`).join('')}<button type="button" data-act="tm-dur-custom" aria-pressed="${custom}" aria-label="Scegli i minuti">${custom ? cur + ' ' : ''}✎</button></div>`;
 }
+const TREE_SVG = '<svg class="tree" viewBox="0 -42 220 288" role="img" aria-label="Albero di Natale addobbato, con le luci e i regali"><defs><linearGradient id="tg" x1="0" x2="1"><stop offset="0" stop-color="#2a4b31"/><stop offset=".5" stop-color="#3f7048"/><stop offset="1" stop-color="#25432b"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".9"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient><radialGradient id="fs" cx=".38" cy=".32" r=".8"><stop offset="0" stop-color="hsla(355,70%,61%,1)"/><stop offset=".55" stop-color="hsla(355,70%,45%,1)"/><stop offset="1" stop-color="hsla(355,70%,23%,1)"/></radialGradient><linearGradient id="ft" x1="0" x2="1"><stop offset="0" stop-color="hsla(355,70%,27%,1)"/><stop offset=".4" stop-color="hsla(355,70%,53%,1)"/><stop offset="1" stop-color="hsla(355,70%,21%,1)"/></linearGradient><radialGradient id="fg"><stop offset="0" stop-color="hsla(355,100%,66%,1)" stop-opacity="0.56"/><stop offset=".5" stop-color="hsla(355,90%,52%,1)" stop-opacity="0.19"/><stop offset="1" stop-color="hsla(355,90%,52%,1)" stop-opacity="0"/></radialGradient></defs><ellipse cx="110" cy="238" rx="96" ry="5" fill="#000" opacity=".28"/><rect x="99" y="188" width="22" height="30" rx="2" fill="#5a3c22" stroke="#33200f"/><path d="M110 52L28 192Q110 204 192 192z" fill="url(#tg)" stroke="#1d3523" stroke-width="1.2" stroke-linejoin="round"/><path d="M110 30L50 138Q110 148 170 138z" fill="url(#tg)" stroke="#1d3523" stroke-width="1.2" stroke-linejoin="round"/><path d="M110 14L70 86Q110 94 150 86z" fill="url(#tg)" stroke="#1d3523" stroke-width="1.2" stroke-linejoin="round"/><g fill="none" stroke="#c9a95c" stroke-width="2.2" stroke-linecap="round"><path d="M84 66Q110 78 136 66"/><path d="M62 112Q110 130 158 112"/><path d="M42 162Q110 184 178 162"/></g><g id="lights"><g class="lt" style="--d:0.00s"><circle cx="97" cy="73" r="7" fill="url(#gl)"/><circle cx="97" cy="73" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.37s"><circle cx="110" cy="77" r="7" fill="url(#gl)"/><circle cx="110" cy="77" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.74s"><circle cx="123" cy="73" r="7" fill="url(#gl)"/><circle cx="123" cy="73" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:1.11s"><circle cx="75" cy="121" r="7" fill="url(#gl)"/><circle cx="75" cy="121" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:1.48s"><circle cx="92" cy="125" r="7" fill="url(#gl)"/><circle cx="92" cy="125" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:1.85s"><circle cx="110" cy="129" r="7" fill="url(#gl)"/><circle cx="110" cy="129" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.02s"><circle cx="128" cy="125" r="7" fill="url(#gl)"/><circle cx="128" cy="125" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.39s"><circle cx="145" cy="121" r="7" fill="url(#gl)"/><circle cx="145" cy="121" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.76s"><circle cx="54" cy="170" r="7" fill="url(#gl)"/><circle cx="54" cy="170" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:1.13s"><circle cx="76" cy="176" r="7" fill="url(#gl)"/><circle cx="76" cy="176" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:1.50s"><circle cx="97" cy="181" r="7" fill="url(#gl)"/><circle cx="97" cy="181" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:1.87s"><circle cx="110" cy="183" r="7" fill="url(#gl)"/><circle cx="110" cy="183" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.04s"><circle cx="123" cy="181" r="7" fill="url(#gl)"/><circle cx="123" cy="181" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.41s"><circle cx="144" cy="176" r="7" fill="url(#gl)"/><circle cx="144" cy="176" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g><g class="lt" style="--d:0.78s"><circle cx="166" cy="170" r="7" fill="url(#gl)"/><circle cx="166" cy="170" r="2.3" fill="#ffe9a8" stroke="#a8863a" stroke-width=".5"/></g></g><circle cx="100" cy="48" r="5.5" fill="#b5233f" stroke="#00000055" stroke-width=".8"/><circle cx="98.2" cy="46" r="1.5" fill="#fff" opacity=".6"/><rect x="98.8" y="40" width="2.4" height="3" fill="#c9a95c"/><circle cx="124" cy="56" r="5.5" fill="#c9a95c" stroke="#00000055" stroke-width=".8"/><circle cx="122.2" cy="54" r="1.5" fill="#fff" opacity=".6"/><rect x="122.8" y="48" width="2.4" height="3" fill="#c9a95c"/><circle cx="84" cy="96" r="5.5" fill="#c9a95c" stroke="#00000055" stroke-width=".8"/><circle cx="82.2" cy="94" r="1.5" fill="#fff" opacity=".6"/><rect x="82.8" y="88" width="2.4" height="3" fill="#c9a95c"/><circle cx="130" cy="100" r="5.5" fill="#b5233f" stroke="#00000055" stroke-width=".8"/><circle cx="128.2" cy="98" r="1.5" fill="#fff" opacity=".6"/><rect x="128.8" y="92" width="2.4" height="3" fill="#c9a95c"/><circle cx="68" cy="146" r="5.5" fill="#b5233f" stroke="#00000055" stroke-width=".8"/><circle cx="66.2" cy="144" r="1.5" fill="#fff" opacity=".6"/><rect x="66.8" y="138" width="2.4" height="3" fill="#c9a95c"/><circle cx="113" cy="150" r="5.5" fill="#f6efe0" stroke="#00000055" stroke-width=".8"/><circle cx="111.2" cy="148" r="1.5" fill="#fff" opacity=".6"/><rect x="111.8" y="142" width="2.4" height="3" fill="#c9a95c"/><circle cx="150" cy="150" r="5.5" fill="#c9a95c" stroke="#00000055" stroke-width=".8"/><circle cx="148.2" cy="148" r="1.5" fill="#fff" opacity=".6"/><rect x="148.8" y="142" width="2.4" height="3" fill="#c9a95c"/><circle cx="48" cy="186" r="5.5" fill="#c9a95c" stroke="#00000055" stroke-width=".8"/><circle cx="46.2" cy="184" r="1.5" fill="#fff" opacity=".6"/><rect x="46.8" y="178" width="2.4" height="3" fill="#c9a95c"/><circle cx="86" cy="196" r="5.5" fill="#f6efe0" stroke="#00000055" stroke-width=".8"/><circle cx="84.2" cy="194" r="1.5" fill="#fff" opacity=".6"/><rect x="84.8" y="188" width="2.4" height="3" fill="#c9a95c"/><circle cx="136" cy="194" r="5.5" fill="#b5233f" stroke="#00000055" stroke-width=".8"/><circle cx="134.2" cy="192" r="1.5" fill="#fff" opacity=".6"/><rect x="134.8" y="186" width="2.4" height="3" fill="#c9a95c"/><circle cx="170" cy="190" r="5.5" fill="#f6efe0" stroke="#00000055" stroke-width=".8"/><circle cx="168.2" cy="188" r="1.5" fill="#fff" opacity=".6"/><rect x="168.8" y="182" width="2.4" height="3" fill="#c9a95c"/><g transform="translate(110 5) scale(0.82)"><circle class="tipglow" cx="0" cy="-3.3" r="34" fill="url(#fg)"/><rect x="-5.5" y="7.699999999999999" width="11" height="11" rx="1.5" fill="url(#ft)" stroke="hsla(355,70%,15%,1)" stroke-width="1" stroke-linejoin="round"/><path d="M-4.5 -9.9Q-1.125 -30.4 0 -50.9Q1.125 -30.4 4.5 -9.9z" fill="url(#ft)" stroke="hsla(355,70%,15%,1)" stroke-width="1" stroke-linejoin="round"/><circle cx="0" cy="-49.15" r="2.5" fill="hsla(355,70%,45%,1)"/><circle cx="0" cy="0" r="11" fill="url(#fs)" stroke="hsla(355,70%,15%,1)" stroke-width="1" stroke-linejoin="round"/><ellipse cx="-3.3" cy="-3.8499999999999996" rx="3.74" ry="2.42" fill="#fff" opacity="0.45" transform="rotate(-30 -3.3 -3.8499999999999996)"/></g><rect x="22" y="206" width="34" height="28" rx="1.5" fill="#7a1a30" stroke="#00000066"/><rect x="36.8" y="206" width="4.4" height="28" fill="#c9a95c"/><rect x="22" y="215.8" width="34" height="4" fill="#c9a95c"/><ellipse cx="34.0" cy="203" rx="5.5" ry="3.4" fill="none" stroke="#c9a95c" stroke-width="2"/><ellipse cx="44.0" cy="203" rx="5.5" ry="3.4" fill="none" stroke="#c9a95c" stroke-width="2"/><rect x="60" y="216" width="24" height="18" rx="1.5" fill="#c9a95c" stroke="#00000066"/><rect x="69.8" y="216" width="4.4" height="18" fill="#b5233f"/><rect x="60" y="222.3" width="24" height="4" fill="#b5233f"/><ellipse cx="67.0" cy="213" rx="5.5" ry="3.4" fill="none" stroke="#b5233f" stroke-width="2"/><ellipse cx="77.0" cy="213" rx="5.5" ry="3.4" fill="none" stroke="#b5233f" stroke-width="2"/><rect x="136" y="208" width="30" height="26" rx="1.5" fill="#2f6a52" stroke="#00000066"/><rect x="148.8" y="208" width="4.4" height="26" fill="#e8c96a"/><rect x="136" y="217.1" width="30" height="4" fill="#e8c96a"/><ellipse cx="146.0" cy="205" rx="5.5" ry="3.4" fill="none" stroke="#e8c96a" stroke-width="2"/><ellipse cx="156.0" cy="205" rx="5.5" ry="3.4" fill="none" stroke="#e8c96a" stroke-width="2"/><rect x="170" y="217" width="28" height="17" rx="1.5" fill="#f6efe0" stroke="#00000066"/><rect x="181.8" y="217" width="4.4" height="17" fill="#b5233f"/><rect x="170" y="222.95" width="28" height="4" fill="#b5233f"/><ellipse cx="179.0" cy="214" rx="5.5" ry="3.4" fill="none" stroke="#b5233f" stroke-width="2"/><ellipse cx="189.0" cy="214" rx="5.5" ry="3.4" fill="none" stroke="#b5233f" stroke-width="2"/></svg>';
+const isXmasDay = (d = new Date()) => xmasOn(d) && d.getMonth() === 11 && d.getDate() === 25;
+const treeCard = () => `<article class="card xtree"><h2>La clessidra riposa</h2>${TREE_SVG}<p class="xcap">Oggi è Natale, non si studia: si riposa e si festeggia</p></article>`;
 function viewOggi() {
   const now = new Date(), hr = now.getHours(), nx = nextExam();
-  const hello = hr < 5 ? 'Buonanotte' : hr < 13 ? 'Buongiorno' : hr < 18 ? 'Buon pomeriggio' : 'Buonasera';
+  const hello = festHello() || (hr < 5 ? 'Buonanotte' : hr < 13 ? 'Buongiorno' : hr < 18 ? 'Buon pomeriggio' : 'Buonasera');
   const todays = S.plan.filter(p => p.date === ymd(now)).sort((a, b) => a.time.localeCompare(b.time));
   const used = weekMinutes(), usedTot = used.reduce((a, b) => a + b, 0), goal = Math.max(60, S.weeklyGoalMin), ratio = usedTot / goal;
   const todayIdx = (now.getDay() + 6) % 7, rest = used.slice(0, todayIdx).filter(m => m === 0).length;
@@ -780,7 +832,7 @@ function viewOggi() {
     : ratio > 0.9 ? 'Sei quasi al limite della settimana: procedi con misura.'
     : ratio > 0.5 ? 'Oltre metà strada: la fiamma regge, ma non dimenticare le pause.'
     : 'La lanterna arde alta: la settimana è ancora lunga.';
-  const [lat, ita] = maximOfDay(), t = T();
+  const [lat, ita] = maximOfDay(), t = T(), xtree = isXmasDay(now) && !t.running && !inProgress();
   return `
   ${installCard()}
   <article class="card">
@@ -790,10 +842,10 @@ function viewOggi() {
   </article>
   ${soonCard()}
 
-  <article class="card">
+  ${xtree ? treeCard() : `<article class="card">
     <h2>La Clessidra</h2>
     <div class="glasswrap">
-      ${glassSVG()}
+      <div class="glassbox">${glassSVG()}<div class="hatw"><svg class="hat" viewBox="0 0 90 80" aria-hidden="true"><path d="M8 62C10 30 34 6 66 12c-8 6-8 14-6 22 3 10 14 16 22 28Q44 40 8 62z" fill="#b5233f" stroke="#6e1428" stroke-width="1.2"/><path d="M30 24C40 14 54 10 66 12" fill="none" stroke="#e46a80" stroke-width="2" opacity=".6"/><path d="M4 62Q44 44 86 60l-2-12Q44 30 6 50z" fill="#f6efe0" stroke="#cdbd9a" stroke-width="1"/><circle cx="68" cy="14" r="8" fill="#f6efe0" stroke="#cdbd9a" stroke-width="1"/></svg></div></div>
       <div class="tmside">
         <div class="modes" role="group" aria-label="Modalità">
           <button class="btn small" data-act="tm-mode" data-mode="focus" aria-pressed="${t.mode === 'focus'}">Studio</button>
@@ -816,7 +868,7 @@ function viewOggi() {
       <div class="grow"><label for="qlDay">Giorno</label><input id="qlDay" type="date" value="${ymd(new Date())}" max="${ymd(new Date())}"></div>
       <button class="btn block" data-act="log-manual">Registra</button>
     </div>
-  </article>
+  </article>`}
 
   <article class="card">
     <h2>Programma di oggi</h2>
@@ -944,6 +996,8 @@ function viewImpostazioni() {
     ${seg('set-theme', S.theme, [['night', 'Notte'], ['paper', 'Carta e candela'], ['light', 'Chiaro']])}
     <label>Pulsanti</label>
     ${seg('set-btn', S.btn, [['round', 'Arrotondati'], ['classic', 'Classici']])}
+    <div class="swrow" style="margin-top:14px"><span id="sSeasLbl">Decorazioni stagionali</span><button type="button" class="sw" role="switch" aria-checked="${!!S.seasonal}" aria-labelledby="sSeasLbl" data-act="set-seasonal"></button></div>
+    <p class="muted small">Piccoli addobbi nei giorni di festa. Si accendono e si spengono da soli.</p>
   </article>
   <article class="card">
     <h2>Un pensiero</h2>
@@ -1104,7 +1158,7 @@ function installCard() {
 }
 
 function render() {
-  applyLook(); syncWake();
+  applyLook(); applyXmas(); syncWake(); lastDay = ymd(new Date());
   const v = S.tab;
   $$('.view').forEach(x => { x.hidden = x.id !== 'view-' + v; });
   $$('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === v ? 'page' : 'false'));
@@ -1345,6 +1399,7 @@ document.addEventListener('click', ev => {
     case 'set-awake': S.keepAwake = b.dataset.v === 'on'; save(); syncWake(); render(); break;
     case 'set-theme': S.theme = b.dataset.v; save(); render(); break;
     case 'test-chime': ensureAudio(); chime(2, true); break;
+    case 'set-seasonal': S.seasonal = !S.seasonal; save(); render(); break;
     case 'set-sound': S.sound = b.dataset.v === 'on'; save(); render(); break;
     case 'set-btn': S.btn = b.dataset.v; save(); render(); break;
     case 'reset-all':
@@ -1387,7 +1442,7 @@ document.addEventListener('change', ev => {
     r.readAsText(t.files[0]); t.value = '';
   }
 });
-document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncFromStorage(); tick(); } syncWake(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncFromStorage(); tick(); if (lastDay !== ymd(new Date())) render(); } syncWake(); });
 // Se Lucerna è aperta in due posti (app e browser) i dati dell'altra copia arrivano qui, senza sovrascriverli al prossimo salvataggio.
 function syncFromStorage() {
   try {
