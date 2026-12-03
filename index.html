@@ -266,6 +266,51 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 .installbar .grow{min-width:170px}
 
 @media (prefers-reduced-motion:reduce){.flick,.glass .stream,.glass.running .hglow{animation:none}.toast{transition:none}}
+
+/* libretto 1.6 */
+.tabs{grid-template-columns:repeat(5,1fr);gap:1px;padding-left:3px;padding-right:3px}
+.tabs button{font-size:.64rem;letter-spacing:0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:8px;margin:0 0 14px}
+.stat{border:1px solid var(--line);background:var(--panel);border-radius:var(--r-in);padding:10px 6px;text-align:center}
+.stat b{display:block;font:400 1.4rem/1.1 var(--display);color:var(--gold2)}
+.stat span{font:400 .66rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.librow{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 8px;padding:8px 12px 8px 8px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r-in);cursor:pointer;font:inherit}
+.librow .lm{flex:none;width:38px}.librow .lm svg{width:38px;height:auto;display:block}
+.librow .lt{flex:1;min-width:0}.librow .lt b{display:block;font:400 .98rem/1.25 var(--display);overflow-wrap:anywhere}
+.librow .lt small{color:var(--muted);font-size:.8rem}
+.librow .lv{font:400 .95rem var(--display);color:var(--gold2);white-space:nowrap;text-align:right}
+.librow .lv.idn{font-size:.7rem;letter-spacing:.1em}
+#dlgAtt{max-height:94vh;overflow:auto;padding:12px;background:var(--panel)}
+.paper{position:relative;text-align:center;color:#3a2614;padding:22px 16px 26px;background:radial-gradient(ellipse at 50% 38%,#f9efd3,#e6d09b);box-shadow:inset 0 0 0 5px #f3e6c3,inset 0 0 0 6px #a98a44,inset 0 0 0 10px #f3e6c3,inset 0 0 0 11px rgba(169,138,68,.7)}
+.paper p{margin:0}.pmedal svg{width:112px;height:auto}
+.paper .pk{font:400 .62rem var(--display);letter-spacing:.2em;text-transform:uppercase;color:#6b5226;margin-top:12px}
+.paper .pname{font:italic 400 1.7rem/1.2 "EB Garamond",Georgia,serif;margin-top:4px}
+.paper .psubj{font:400 1.2rem/1.3 "Cinzel",Georgia,serif;margin-top:4px;overflow-wrap:anywhere}
+.paper .pvote{font:400 1.8rem/1.2 "Cinzel",Georgia,serif;color:#7b1e2c;margin-top:4px}
+.paper .pdate{font:italic 400 1rem "EB Garamond",Georgia,serif;margin-top:12px}
+.paper .phrs{font:italic 400 .85rem "EB Garamond",Georgia,serif;color:#6b5226;margin-top:2px}
+.pseal{margin-top:14px;padding-bottom:6px}.pseal svg{width:70px;height:70px}
+#dlgAtt .actions{flex-wrap:wrap}#dlgAtt .linkrow{text-align:center;margin:8px 0 0}
+#medalOv{border:0;padding:0;margin:0;max-width:none;max-height:none;width:100%;height:100%;border-radius:0;box-shadow:none;overflow:hidden;color:#ecdfc6;background:radial-gradient(circle at 50% 42%,#2a1626,#0a050a 72%)}
+#medalOv::backdrop{background:#000}
+#medalOv .stage{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;cursor:pointer;overflow:hidden}
+#medalOv .halo{position:absolute;width:min(440px,110vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(230,205,140,.5),transparent 65%);opacity:0;animation:mHalo 1.8s .9s ease-out forwards}
+#medalOv .mw{width:190px;position:relative;opacity:0;animation:mDrop 1.7s cubic-bezier(.2,.8,.25,1) forwards;filter:drop-shadow(0 8px 18px rgba(0,0,0,.6))}
+#medalOv .mw svg{width:100%;height:auto;display:block}
+#medalOv .shine{animation:mShine 1s 1.7s ease-in-out both}
+#medalOv .t1,#medalOv .t2,#medalOv .t3,#medalOv .hint{margin:0;opacity:0;animation:mUp .7s ease-out forwards}
+#medalOv .t1{font:400 1.7rem var(--display);color:var(--gold2);margin-top:18px;animation-delay:1.7s;letter-spacing:.08em}
+#medalOv .t2{font:italic 400 1.1rem var(--body);margin-top:6px;animation-delay:2.1s;overflow-wrap:anywhere}
+#medalOv .t3{font:400 1.5rem var(--display);margin-top:6px;animation-delay:2.5s;color:#f3dc8e}
+#medalOv .hint{position:absolute;bottom:calc(28px + var(--safe-b));font:400 .75rem var(--display);letter-spacing:.14em;text-transform:uppercase;color:var(--muted);animation-delay:3.2s}
+#medalOv .sp{position:absolute;left:var(--x);top:var(--y);width:6px;height:6px;background:#fff1b8;border-radius:50%;box-shadow:0 0 8px 2px rgba(255,236,170,.8);opacity:0;animation:mTw 1.6s var(--d) ease-in-out infinite}
+@keyframes mDrop{0%{opacity:0;transform:translateY(-90vh) rotateY(0) scale(.7)}12%{opacity:1}72%{transform:translateY(12px) rotateY(600deg) scale(1.05)}100%{opacity:1;transform:translateY(0) rotateY(720deg) scale(1)}}
+@keyframes mHalo{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:scale(1)}}
+@keyframes mShine{from{transform:translateX(0) skewX(-20deg)}to{transform:translateX(190px) skewX(-20deg)}}
+@keyframes mUp{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mTw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:1;transform:scale(1.2)}}
+#medalOv.skip *{animation-duration:.001s!important;animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){#medalOv .mw,#medalOv .t1,#medalOv .t2,#medalOv .t3,#medalOv .hint{animation:none;opacity:1;transform:none}#medalOv .halo{animation:none;opacity:.7}#medalOv .sp,#medalOv .shine{display:none}}
 </style>
 </head>
 <body>
@@ -284,6 +329,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
   <div id="snow" aria-hidden="true"></div>
   <section id="view-oggi" class="view"></section>
   <section id="view-esami" class="view" hidden></section>
+  <section id="view-libretto" class="view" hidden></section>
   <section id="view-settimana" class="view" hidden></section>
   <section id="view-impostazioni" class="view" hidden></section>
 </main>
@@ -291,6 +337,7 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 <nav class="tabs" aria-label="Sezioni">
   <button data-tab="oggi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9"/></svg>Oggi</button>
   <button data-tab="esami"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM19 19v2H6a2 2 0 0 1-2-2M9 8h6"/></svg>Esami</button>
+  <button data-tab="libretto"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.8L7.5 21l4.5-2.6 4.5 2.6-1.5-7.2M12 6.5v5"/></svg>Libretto</button>
   <button data-tab="settimana"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></svg>Agenda</button>
   <button data-tab="impostazioni"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M19 7h1M4 17h1M11 17h9"/><circle cx="16" cy="7" r="2.5"/><circle cx="8" cy="17" r="2.5"/></svg>Impostazioni</button>
 </nav>
@@ -333,13 +380,26 @@ a.btn{display:inline-flex;align-items:center;justify-content:center;text-decorat
 
 <dialog id="dlgGrade" aria-labelledby="grTitle">
   <form id="frmGrade">
-    <h2 id="grTitle">Esame superato</h2>
+    <h2 id="grTitle">Com’è andata?</h2>
     <p class="muted" id="grName"></p>
-    <label for="grVote">Voto (facoltativo)</label>
-    <input id="grVote" name="grVote" maxlength="8" placeholder="Es. 28 oppure 30L">
+    <label for="grVote">Voto (da 18 a 30)</label>
+    <input id="grVote" name="grVote" type="number" inputmode="numeric" min="18" max="30" step="1" placeholder="Es. 28">
+    <div class="swrow" id="grLodeRow" style="margin-top:10px" hidden><span id="grLodeLbl">Lode</span><button type="button" class="sw" id="grLode" role="switch" aria-checked="false" aria-labelledby="grLodeLbl"></button></div>
+    <p style="margin:12px 0 0"><button type="button" class="btn ghost block" id="grId" aria-pressed="false">Esame di idoneità (senza voto)</button></p>
+    <label for="grDate" style="margin-top:12px">Data</label>
+    <input id="grDate" name="grDate" type="date" required>
+    <p id="grReopenRow" class="linkrow" style="text-align:center;margin:12px 0 0" hidden><button type="button" class="btn small ghost" id="grReopen" data-act="reopen-exam">Riapri come non superato</button></p>
     <div class="actions"><button type="button" class="btn ghost" data-close>Annulla</button><button type="button" class="btn primary" data-ok>Conferma</button></div>
   </form>
 </dialog>
+
+<dialog id="dlgAtt" aria-label="Attestato">
+  <div id="attBody"></div>
+  <div class="actions"><button type="button" class="btn ghost" data-close>Chiudi</button><button type="button" class="btn primary" data-act="save-att">Salva come immagine</button></div>
+  <p class="linkrow"><button type="button" class="btn small ghost" data-act="edit-vote">Modifica voto</button></p>
+</dialog>
+
+<dialog id="medalOv" aria-label="Esame superato"><div class="stage"></div></dialog>
 
 <dialog id="dlgPlan" aria-labelledby="plTitle">
   <form id="frmPlan">
@@ -505,9 +565,13 @@ const MAXIMS = [
 ];
 
 /* ---------- versione e novità ---------- */
-const BUILD = 'lucerna-v16';   // deve coincidere con BUILD in sw.js
+const BUILD = 'lucerna-v17';   // deve coincidere con BUILD in sw.js
 const NEWS_BASE = '1.0';
 const NEWS = [
+  { v: '1.6', items: [
+    'Nuova sezione: il Libretto, per raccogliere i tuoi esami superati.',
+    'Piccoli ritocchi e migliorie.'
+  ] },
   { v: '1.5', items: [
     'Ritocchi alla grafica.',
     'Patch di aggiornamento e piccole migliorie.'
@@ -543,19 +607,214 @@ const DEF = () => ({
   exams: [], sessions: [], plan: [], events: [],
   timer: { mode: 'focus', running: false, endsAt: null, remainingMs: null, examId: '', free: false, since: null, elapsedMs: 0 }
 });
+/* ---------- medaglie e libretto ---------- */
+function mStar(cx, cy, r, f) {
+  let p = '';
+  for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * .45 : r; p += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(1) + ' ' + (cy + rr * Math.sin(a)).toFixed(1); }
+  return `<path d="${p}Z" fill="${f}" stroke="#8a6b25" stroke-width=".8" stroke-linejoin="round"/>`;
+}
+function mSpark(cx, cy, r) {
+  return `<path d="M${cx} ${cy - r}Q${cx} ${cy} ${cx + r} ${cy}Q${cx} ${cy} ${cx} ${cy + r}Q${cx} ${cy} ${cx - r} ${cy}Q${cx} ${cy} ${cx} ${cy - r}Z" fill="#fff6d0" stroke="#d9b95c" stroke-width=".6"/>`;
+}
+function medalKind(e) {
+  if (e.kind === 'idoneita') return 'id';
+  if (e.lode) return 'l';
+  if (e.vote >= 30) return 'w30';
+  if (e.vote >= 28) return 'w';
+  if (e.vote >= 24) return 's3';
+  return 'b';
+}
+function medalSVG(kind, u, shine) {
+  const rb = kind === 'id' ? ['#10264f', '#2f62ad', '#0f2349'] : ['#5e1024', '#a1243f', '#5a0f21'];
+  const wreath = kind === 'w' || kind === 'w30' || kind === 'l';
+  const cy = 84;
+  let leaves = '';
+  if (wreath) {
+    for (const s of [-1, 1]) {
+      leaves += `<path d="M60 ${cy + 47}A47 47 0 0 ${s > 0 ? 0 : 1} ${60 + s * 38} ${cy - 27}" fill="none" stroke="#3f6a35" stroke-width="1.2"/>`;
+      for (let a = 14; a <= 140; a += 14) {
+        const r = a * Math.PI / 180, deg = Math.atan2(-Math.sin(r), s * Math.cos(r)) * 180 / Math.PI;
+        for (const k of [-1, 1]) {
+          const R = 47 + k * 3.2, x = 60 + s * R * Math.sin(r), y = cy + R * Math.cos(r);
+          leaves += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="7.2" ry="2.9" transform="rotate(${(deg + k * 28).toFixed(1)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="url(#l${u})" stroke="#2e5028" stroke-width=".5"/>`;
+        }
+      }
+    }
+  }
+  let bow = '';
+  if (kind === 'w' || kind === 'l') {
+    bow = `<path d="M60 ${cy + 47}C46 ${cy + 33} 36 ${cy + 44} 43 ${cy + 52}C48 ${cy + 57} 56 ${cy + 53} 60 ${cy + 47}ZM60 ${cy + 47}C74 ${cy + 33} 84 ${cy + 44} 77 ${cy + 52}C72 ${cy + 57} 64 ${cy + 53} 60 ${cy + 47}Z" fill="url(#r${u})" stroke="#2b0711" stroke-width=".7"/>
+      <path d="M58 ${cy + 50}L51 ${cy + 68}L57 ${cy + 64}L60 ${cy + 70}ZM62 ${cy + 50}L69 ${cy + 68}L63 ${cy + 64}L60 ${cy + 70}Z" fill="url(#r${u})" stroke="#2b0711" stroke-width=".6"/><circle cx="60" cy="${cy + 48}" r="3.4" fill="url(#r${u})" stroke="#2b0711" stroke-width=".6"/>`;
+  }
+  let top = '';
+  if (kind === 'w30') top = mStar(60, cy - 38, 8, 'url(#g' + u + ')');
+  if (kind === 'l') top = `<path d="M48 ${cy - 33}L48 ${cy - 44}L54 ${cy - 38}L60 ${cy - 47}L66 ${cy - 38}L72 ${cy - 44}L72 ${cy - 33}Z" fill="url(#g${u})" stroke="#8a6b25" stroke-width=".9" stroke-linejoin="round"/><circle cx="48" cy="${cy - 45}" r="1.6" fill="#fff0b8"/><circle cx="60" cy="${cy - 48.5}" r="1.8" fill="#fff0b8"/><circle cx="72" cy="${cy - 45}" r="1.6" fill="#fff0b8"/>`;
+  const stars = kind === 's3' ? mStar(44, cy + 54, 6.5, 'url(#g' + u + ')') + mStar(60, cy + 58, 7.5, 'url(#g' + u + ')') + mStar(76, cy + 54, 6.5, 'url(#g' + u + ')') : '';
+  const sparks = kind === 'l' ? mSpark(14, 52, 7) + mSpark(107, 66, 6) + mSpark(100, 30, 4) + mSpark(18, 124, 5) : '';
+  const icon = kind === 'id'
+    ? `<path d="M60 ${cy - 7}C52 ${cy - 11} 44 ${cy - 10} 40 ${cy - 8}V${cy + 14}C44 ${cy + 12} 52 ${cy + 11} 60 ${cy + 15}C68 ${cy + 11} 76 ${cy + 12} 80 ${cy + 14}V${cy - 8}C76 ${cy - 10} 68 ${cy - 11} 60 ${cy - 7}ZM60 ${cy - 7}V${cy + 15}M45 ${cy - 2}C49 ${cy - 3} 54 ${cy - 2} 56 ${cy}M45 ${cy + 4}C49 ${cy + 3} 54 ${cy + 4} 56 ${cy + 6}M75 ${cy - 2}C71 ${cy - 3} 66 ${cy - 2} 64 ${cy}M75 ${cy + 4}C71 ${cy + 3} 66 ${cy + 4} 64 ${cy + 6}" fill="none" stroke="#4a3208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`
+    : `<g transform="translate(${60 - 12 * .78} ${cy - 12 * .78 + (kind === 'w30' || kind === 'l' ? 3 : 0)}) scale(.78)"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="#4a3208" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 158" width="120" height="158" role="img" aria-hidden="true">
+<defs><linearGradient id="d${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6e4a2"/><stop offset=".5" stop-color="#c9a95c"/><stop offset="1" stop-color="#8a6b25"/></linearGradient>
+<linearGradient id="r${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${rb[0]}"/><stop offset=".5" stop-color="${rb[1]}"/><stop offset="1" stop-color="${rb[2]}"/></linearGradient>
+<linearGradient id="l${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7fa66b"/><stop offset="1" stop-color="#3f6a35"/></linearGradient>
+<linearGradient id="g${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f3dc8e"/><stop offset="1" stop-color="#b08a35"/></linearGradient>
+<clipPath id="c${u}"><circle cx="60" cy="${cy}" r="38"/></clipPath></defs>
+<path d="M36 0H60L57 56 46 46 33 58Z" fill="url(#r${u})" stroke="#2b0711" stroke-width=".8"/><path d="M60 0H84L87 58 74 46 63 56Z" fill="url(#r${u})" stroke="#2b0711" stroke-width=".8"/>
+${leaves}
+<circle cx="60" cy="${cy}" r="38" fill="url(#d${u})" stroke="#7a5c1e" stroke-width="1.5"/><circle cx="60" cy="${cy}" r="31" fill="none" stroke="#fff3c4" stroke-opacity=".65" stroke-width="1.2"/><circle cx="60" cy="${cy}" r="29.5" fill="none" stroke="#7a5c1e" stroke-opacity=".5" stroke-width=".6"/>
+${icon}${shine ? `<g clip-path="url(#c${u})"><rect class="shine" x="-40" y="${cy - 50}" width="22" height="100" fill="#fff" fill-opacity=".5" transform="skewX(-20)"/></g>` : ''}
+${bow}${top}${stars}${sparks}</svg>`;
+}
+function sealSVG(kind, u) {
+  const rb = kind === 'id' ? ['#10264f', '#2f62ad', '#0f2349'] : ['#6e1a2a', '#a1243f', '#4a0c19'];
+  let p = '';
+  for (let i = 0; i < 24; i++) { const a = i * Math.PI / 12, r = i % 2 ? 40 : 46; p += (i ? 'L' : 'M') + (50 + r * Math.cos(a)).toFixed(1) + ' ' + (50 + r * Math.sin(a)).toFixed(1); }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" aria-hidden="true"><defs><radialGradient id="s${u}" cx=".35" cy=".3" r=".85"><stop offset="0" stop-color="${rb[1]}"/><stop offset=".6" stop-color="${rb[0]}"/><stop offset="1" stop-color="${rb[2]}"/></radialGradient></defs>
+<path d="${p}Z" fill="url(#s${u})" stroke="${rb[2]}" stroke-width="1.5" stroke-linejoin="round"/><circle cx="50" cy="50" r="31" fill="none" stroke="#f3dc8e" stroke-opacity=".6" stroke-width="1.5"/>
+<g transform="translate(34 34) scale(1.33)"><path d="M6 3h12M6 21h12M7 3c0 5 5 6 5 9s-5 4-5 9M17 3c0 5-5 6-5 9s5 4 5 9" fill="none" stroke="#f3dc8e" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></g></svg>`;
+}
+const isGraded = e => !!(e && e.done && (e.kind === 'voto' || e.kind === 'idoneita'));
+const passDate = e => e.passedOn || e.date || '';
+function voteLabel(e) { return e.kind === 'idoneita' ? 'IDONEO' : (e.lode ? '30 e lode' : String(e.vote)); }
+function legacyGrade(e) { return e.kind === 'idoneita' ? 'Idoneo' : e.vote + (e.lode ? 'L' : ''); }
+// Importa i voti scritti come testo nelle versioni precedenti (una sola volta per esame).
+function migrateGrade(e) {
+  if ('kind' in e) return;
+  e.kind = ''; e.vote = 0; e.lode = false; e.seen = false; if (typeof e.passedOn !== 'string') e.passedOn = '';
+  if (!e.done) return;
+  const g = String(e.grade || '').trim().toLowerCase();
+  if (/^idone/.test(g)) { e.kind = 'idoneita'; return; }
+  const m = g.match(/^(\d{2})(?:\s*\/\s*30)?\s*(.*)$/);
+  if (m && +m[1] >= 18 && +m[1] <= 30) { e.kind = 'voto'; e.vote = +m[1]; e.lode = e.vote === 30 && /l(ode)?\b|laude/.test(m[2]); }
+}
+function libMedia() {
+  const v = S.exams.filter(e => isGraded(e) && e.kind === 'voto');
+  return v.length ? v.reduce((a, e) => a + e.vote, 0) / v.length : null;
+}
+function viewLibretto() {
+  const g = S.exams.filter(isGraded).sort((a, b) => passDate(b).localeCompare(passDate(a)) || a.name.localeCompare(b.name));
+  if (!g.length) return `<h2 class="plain">Libretto</h2><article class="card"><p class="muted">Nessun esame superato per ora. Quando ne supererai uno, lo troverai qui.</p></article>`;
+  const media = libMedia(), cfu = g.reduce((a, e) => a + (+e.cfu || 0), 0);
+  const stat = (k, v) => `<div class="stat"><b>${v}</b><span>${k}</span></div>`;
+  return `<h2 class="plain">Libretto</h2>
+    <div class="stats">${media !== null ? stat('Media', media.toFixed(2).replace('.', ',')) : ''}${stat('CFU', cfu)}${stat('Esami', g.length)}</div>
+    ${g.map(e => `<button type="button" class="librow" data-act="open-att" data-id="${e.id}"><span class="lm">${medalSVG(medalKind(e), 'm' + e.id)}</span>
+      <span class="lt"><b>${esc(e.name)}</b><small>${passDate(e) ? esc(fmtDate.format(parseYMD(passDate(e)))) : ''}${e.cfu ? `${passDate(e) ? ' · ' : ''}${e.cfu} CFU` : ''}</small></span>
+      <span class="lv${e.kind === 'idoneita' ? ' idn' : ''}">${esc(voteLabel(e))}</span></button>`).join('')}`;
+}
+function openGrade(id) {
+  const e = examById(id); if (!e) return;
+  const f = $('#frmGrade'), edit = isGraded(e);
+  f.dataset.id = id; $('#grTitle').textContent = edit ? 'Modifica il voto' : 'Com’è andata?'; $('#grName').textContent = e.name;
+  f.elements.grVote.value = edit && e.kind === 'voto' ? e.vote : '';
+  f.elements.grDate.value = (edit && passDate(e)) || ymd(new Date());
+  setGradeMode(edit && e.kind === 'idoneita', edit && e.lode);
+  $('#grReopenRow').hidden = !edit; $('#grReopen').dataset.id = id;
+  $('#dlgGrade').showModal();
+}
+function setGradeMode(idn, lode) {
+  const f = $('#frmGrade').elements, b = $('#grId');
+  b.setAttribute('aria-pressed', idn ? 'true' : 'false'); f.grVote.disabled = idn;
+  if (idn) f.grVote.value = '';
+  const is30 = !idn && parseInt(f.grVote.value, 10) === 30;
+  $('#grLodeRow').hidden = !is30; if (!is30) lode = false;
+  $('#grLode').setAttribute('aria-checked', lode ? 'true' : 'false');
+}
+function attHTML(e) {
+  const mins = S.sessions.filter(s => s.examId === e.id).reduce((a, s) => a + s.min, 0), id = e.kind === 'idoneita';
+  return `<div class="paper"><div class="pmedal">${medalSVG(medalKind(e), 'a' + e.id)}</div>
+    <p class="pk">Si attesta che</p><p class="pname">${esc(S.name || 'Studente')}</p>
+    <p class="pk">ha superato l’esame di</p><p class="psubj">${esc(e.name)}</p>
+    <p class="pk">${id ? 'con giudizio di' : 'con la votazione di'}</p><p class="pvote">${id ? 'IDONEITÀ' : esc(e.lode ? '30 e lode' : e.vote + ' / 30')}</p>
+    ${passDate(e) ? `<p class="pdate">${esc(fmtDate.format(parseYMD(passDate(e))))}</p>` : ''}
+    ${mins > 0 ? `<p class="phrs">${esc(fmtMin(mins))} di studio con Lucerna</p>` : ''}
+    <div class="pseal">${sealSVG(id ? 'id' : 'v', 'z' + e.id)}</div></div>`;
+}
+let attId = null;
+function showAtt(id) {
+  const e = examById(id); if (!isGraded(e)) return;
+  attId = id; $('#attBody').innerHTML = attHTML(e);
+  const d = $('#dlgAtt'); if (!d.open) d.showModal();
+}
+function openAtt(id) {
+  const e = examById(id); if (!isGraded(e)) return;
+  if (e.seen) { showAtt(id); return; }
+  playMedal(e, () => { e.seen = true; save(); showAtt(id); });
+}
+function playMedal(e, done) {
+  const ov = $('#medalOv'), id = e.kind === 'idoneita';
+  const sp = Array.from({ length: 10 }, (_, i) => `<i class="sp" style="--x:${(i * 37 + 11) % 100}%;--y:${(i * 53 + 17) % 70 + 10}%;--d:${(1.6 + i * .17).toFixed(2)}s"></i>`).join('');
+  $('.stage', ov).innerHTML = `<div class="halo"></div>${sp}<div class="mw">${medalSVG(medalKind(e), 'o' + e.id, true)}</div>
+    <p class="t1">${id ? 'Idoneità conseguita' : 'Complimenti!'}</p><p class="t2">${esc(e.name)}</p><p class="t3">${id ? '' : esc(e.lode ? '30 e lode' : e.vote + ' / 30')}</p><p class="hint">Tocca per continuare</p>`;
+  ov.classList.remove('skip');
+  const t0 = Date.now(); let fired = false;
+  const tm = setTimeout(() => chime(2), 1100);
+  const finish = () => { if (fired) return; fired = true; clearTimeout(tm); ov.removeEventListener('click', tap); ov.removeEventListener('close', finish); if (ov.open) ov.close(); done(); };
+  const tap = () => { if (Date.now() - t0 < 3000 && !ov.classList.contains('skip')) { ov.classList.add('skip'); clearTimeout(tm); } else finish(); };
+  ov.addEventListener('click', tap); ov.addEventListener('close', finish);
+  ov.showModal();
+}
+const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = src; });
+async function attImage(e) {
+  const W = 1080, H = 1500, c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d'), id = e.kind === 'idoneita';
+  try { await Promise.all(['400 40px Cinzel', '600 40px "EB Garamond"', 'italic 400 40px "EB Garamond"'].map(f => document.fonts.load(f))); } catch (er) {}
+  const gr = x.createRadialGradient(W / 2, H * .4, 120, W / 2, H / 2, H * .8); gr.addColorStop(0, '#f8edd0'); gr.addColorStop(1, '#dcc48a');
+  x.fillStyle = gr; x.fillRect(0, 0, W, H);
+  x.strokeStyle = '#a98a44'; x.lineWidth = 5; x.strokeRect(36, 36, W - 72, H - 72); x.lineWidth = 1.5; x.strokeRect(56, 56, W - 112, H - 112);
+  const svgUrl = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+  const mi = await loadImg(svgUrl(medalSVG(medalKind(e), 'x', false)));
+  x.drawImage(mi, W / 2 - 150, 96, 300, 395);
+  x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  const txt = (s, y, font, col, ls) => { x.font = font; x.fillStyle = col; try { x.letterSpacing = (ls || 0) + 'px'; } catch (er) {} x.fillText(s, W / 2 + (ls || 0) / 2, y); };
+  const small = '#6b5226', ink = '#3a2614';
+  let y = 590;
+  txt('SI ATTESTA CHE', y, '400 30px Cinzel', small, 5); y += 86;
+  let fs = 84; x.font = `italic 400 ${fs}px "EB Garamond"`; const nm = S.name || 'Studente';
+  while (x.measureText(nm).width > 820 && fs > 40) { fs -= 4; x.font = `italic 400 ${fs}px "EB Garamond"`; }
+  txt(nm, y, `italic 400 ${fs}px "EB Garamond"`, ink, 0); y += 80;
+  txt('HA SUPERATO L’ESAME DI', y, '400 30px Cinzel', small, 5); y += 30;
+  fs = 58; const words = e.name.split(/\s+/); let lines;
+  for (;;) {
+    x.font = `400 ${fs}px Cinzel`; lines = []; let cur = '';
+    words.forEach(w => { const t = cur ? cur + ' ' + w : w; if (x.measureText(t).width > 800 && cur) { lines.push(cur); cur = w; } else cur = t; });
+    lines.push(cur); if ((lines.length <= 2 && Math.max(...lines.map(l => x.measureText(l).width)) <= 800) || fs <= 30) break; fs -= 4;
+  }
+  lines.forEach(l => { y += fs * 1.25; txt(l, y, `400 ${fs}px Cinzel`, ink, 1); });
+  y += 90; txt(id ? 'CON GIUDIZIO DI' : 'CON LA VOTAZIONE DI', y, '400 30px Cinzel', small, 5); y += 100;
+  txt(id ? 'IDONEITÀ' : (e.lode ? '30 e lode' : e.vote + ' / 30'), y, `400 ${id ? 84 : 96}px Cinzel`, '#7b1e2c', 3);
+  if (passDate(e)) { y += 80; txt(fmtDate.format(parseYMD(passDate(e))), y, 'italic 400 44px "EB Garamond"', ink, 0); }
+  const mins = S.sessions.filter(s => s.examId === e.id).reduce((a, s) => a + s.min, 0);
+  if (mins > 0) { y += 56; txt(fmtMin(mins) + ' di studio con Lucerna', y, 'italic 400 34px "EB Garamond"', small, 0); }
+  const si = await loadImg(svgUrl(sealSVG(id ? 'id' : 'v', 'y')));
+  x.drawImage(si, W / 2 - 80, Math.min(H - 270, y + 50), 160, 160);
+  return new Promise(res => c.toBlob(res, 'image/png'));
+}
+async function saveAtt() {
+  const e = examById(attId); if (!isGraded(e)) return;
+  try {
+    const b = await attImage(e), name = 'attestato-' + e.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.png';
+    const f = new File([b], name, { type: 'image/png' });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) { try { await navigator.share({ files: [f], title: 'Attestato' }); return; } catch (er) { if (er && er.name === 'AbortError') return; } }
+    const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 4000); toast('Immagine salvata.');
+  } catch (er) { toast('Impossibile creare l’immagine.'); }
+}
+
 function normalize(p) {
   const d = DEF();
   const s = Object.assign(d, p && typeof p === 'object' ? p : {});
   s.timer = Object.assign(DEF().timer, (p && p.timer) || {});
   ['exams', 'sessions', 'plan', 'events'].forEach(k => { if (!Array.isArray(s[k])) s[k] = []; });
   s.events = s.events.filter(e => e && typeof e.title === 'string' && e.title && /^\d{4}-\d{2}-\d{2}$/.test(e.date));
-  if (!['oggi', 'esami', 'settimana', 'impostazioni'].includes(s.tab)) s.tab = 'oggi';
+  if (!['oggi', 'esami', 'libretto', 'settimana', 'impostazioni'].includes(s.tab)) s.tab = 'oggi';
   if (!['elegante', 'antico', 'romantico'].includes(s.font)) s.font = 'elegante';
   if (!['round', 'classic'].includes(s.btn)) s.btn = 'round';
   if (!['night', 'paper', 'light'].includes(s.theme)) s.theme = 'night';
   s.keepAwake = s.keepAwake !== false; s.sound = s.sound !== false; s.seasonal = s.seasonal !== false;
   if (typeof s.lastNews !== 'string' || !/^\d+(\.\d+)*$/.test(s.lastNews)) s.lastNews = NEWS_BASE;
-  s.exams = s.exams.filter(e => e && typeof e.name === 'string' && e.id); s.exams.forEach(e => { if (typeof e.date !== 'string') e.date = ''; });
+  s.exams = s.exams.filter(e => e && typeof e.name === 'string' && e.id); s.exams.forEach(e => { if (typeof e.date !== 'string') e.date = ''; migrateGrade(e); });
   s.cardSeen = !!s.cardSeen; s.installDismissed = !!s.installDismissed;
   return s;
 }
@@ -922,7 +1181,7 @@ function examCard(e) {
     </div></article>`;
 }
 function viewEsami() {
-  const dated = datedExams(), und = undatedExams(), done = S.exams.filter(e => e.done).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  const dated = datedExams(), und = undatedExams(), done = S.exams.filter(e => e.done && !isGraded(e)).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   return `<h2 class="plain">I tuoi esami</h2>
     <p><button class="btn primary block" data-act="add-exam">+ Nuovo esame</button></p>
     ${dated.length || und.length ? '' : '<article class="card"><p class="muted">Nessun esame in programma. Aggiungine uno per far partire il conto alla rovescia, oppure una materia anche senza data.</p></article>'}
@@ -931,7 +1190,7 @@ function viewEsami() {
     ${done.length ? `<details class="plainlist"><summary>Esami superati (${done.length})</summary>
       ${done.map(e => `<article class="card"><div class="examhead"><h3>${esc(e.name)}</h3>${e.grade ? `<span class="badge">${esc(e.grade)}</span>` : ''}</div>
         <p class="muted small">${e.date ? esc(fmtDate.format(parseYMD(e.date))) : ''}${e.cfu ? `${e.date ? ' · ' : ''}${e.cfu} CFU` : ''}</p>
-        <div class="actions"><button class="btn small ghost" data-act="reopen-exam" data-id="${e.id}">Riapri</button><button class="btn small danger" data-act="del-exam" data-id="${e.id}">Elimina</button></div></article>`).join('')}
+        <div class="actions"><button class="btn small primary" data-act="add-vote" data-id="${e.id}">Aggiungi il voto</button><button class="btn small ghost" data-act="reopen-exam" data-id="${e.id}">Riapri</button><button class="btn small danger" data-act="del-exam" data-id="${e.id}">Elimina</button></div></article>`).join('')}
     </details>` : ''}`;
 }
 function sessionsCard() {
@@ -1162,7 +1421,7 @@ function render() {
   const v = S.tab;
   $$('.view').forEach(x => { x.hidden = x.id !== 'view-' + v; });
   $$('.tabs button').forEach(b => b.setAttribute('aria-current', b.dataset.tab === v ? 'page' : 'false'));
-  $('#view-' + v).innerHTML = v === 'oggi' ? viewOggi() : v === 'esami' ? viewEsami() : v === 'settimana' ? viewSettimana() : viewImpostazioni();
+  $('#view-' + v).innerHTML = v === 'oggi' ? viewOggi() : v === 'esami' ? viewEsami() : v === 'libretto' ? viewLibretto() : v === 'settimana' ? viewSettimana() : viewImpostazioni();
   updateTimerUI();
 }
 
@@ -1271,11 +1530,23 @@ wireForm($('#frmExam'), form => {
   $('#dlgExam').close(); save(); render(); toast('Esame salvato.');
 });
 wireForm($('#frmGrade'), form => {
-  const e = examById(form.dataset.id); $('#dlgGrade').close(); if (!e) return;
-  e.done = true; e.grade = form.elements.grVote.value.trim().slice(0, 8);
+  const e = examById(form.dataset.id); if (!e) { $('#dlgGrade').close(); return; }
+  const idn = $('#grId').getAttribute('aria-pressed') === 'true';
+  let vote = 0;
+  if (!idn) { vote = parseInt(form.elements.grVote.value, 10); if (!(vote >= 18 && vote <= 30)) { toast('Inserisci un voto da 18 a 30, oppure scegli idoneità.'); return; } }
+  const wasGraded = isGraded(e);
+  e.done = true; e.kind = idn ? 'idoneita' : 'voto'; e.vote = vote;
+  e.lode = !idn && vote === 30 && $('#grLode').getAttribute('aria-checked') === 'true';
+  e.passedOn = form.elements.grDate.value || ymd(new Date()); e.grade = legacyGrade(e);
+  if (!wasGraded) e.seen = false;
   if (T().examId === e.id) T().examId = '';
-  save(); render(); toast('Esame superato. Ben fatto.');
+  $('#dlgGrade').close(); if ($('#dlgAtt').open) $('#dlgAtt').close();
+  save(); render(); openAtt(e.id);
 });
+$('#grVote').addEventListener('input', () => setGradeMode(false, $('#grLode').getAttribute('aria-checked') === 'true'));
+$('#grId').addEventListener('click', () => setGradeMode($('#grId').getAttribute('aria-pressed') !== 'true', false));
+$('#grLode').addEventListener('click', () => $('#grLode').setAttribute('aria-checked', $('#grLode').getAttribute('aria-checked') === 'true' ? 'false' : 'true'));
+
 wireForm($('#frmPlan'), form => {
   const f = form.elements;
   S.plan.push({ id: uid(), date: f.plDate.value, time: f.plTime.value, min: clamp(Math.round(num(f.plMin.value, 60)), 5, 600), examId: f.plExam.value || null, done: false });
@@ -1347,8 +1618,11 @@ document.addEventListener('click', ev => {
         if (T().examId === id) T().examId = '';
         save(); render();
       }); break;
-    case 'done-exam': { const e = examById(id); if (!e) break; $('#frmGrade').dataset.id = id; $('#grName').textContent = e.name; $('#frmGrade').elements.grVote.value = ''; $('#dlgGrade').showModal(); break; }
-    case 'reopen-exam': { const e = examById(id); if (e) { e.done = false; save(); render(); } break; }
+    case 'done-exam': case 'add-vote': openGrade(id); break;
+    case 'reopen-exam': { const e = examById(id); if (e) { e.done = false; e.kind = ''; e.vote = 0; e.lode = false; e.seen = false; e.passedOn = ''; e.grade = ''; $('#dlgGrade').close(); $('#dlgAtt').close(); save(); render(); } break; }
+    case 'open-att': openAtt(id); break;
+    case 'save-att': saveAtt(); break;
+    case 'edit-vote': { const k = attId; $('#dlgAtt').close(); openGrade(k); break; }
     case 'add-pages': {
       const e = examById(id), inp = $('#pg-' + id), n = Math.round(num(inp && inp.value));
       if (!e || n < 1) { toast('Indica quante pagine hai letto.'); break; }
